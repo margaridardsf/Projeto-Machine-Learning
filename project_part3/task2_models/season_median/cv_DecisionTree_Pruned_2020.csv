@@ -1,0 +1,21 @@
+strategy,lag_filter,params,ccp_alpha,train_bacc,cv_bacc,gap
+season_median,filtered,"{'ccp_alpha': 0.010199908333744095, 'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 10}",0.010199908333744095,0.8093524528468695,0.3615164012678046,0.4478360515790649
+season_median,filtered,"{'ccp_alpha': 0.002036047198952711, 'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 10}",0.002036047198952711,0.8368983858302066,0.36032747641959756,0.47657090941060903
+season_median,filtered,"{'ccp_alpha': 0.0030844041365472585, 'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 10}",0.0030844041365472585,0.8368983858302066,0.36032747641959756,0.47657090941060903
+season_median,filtered,"{'ccp_alpha': 0.0021044901830247005, 'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 10}",0.0021044901830247005,0.8368983858302066,0.36032747641959756,0.47657090941060903
+season_median,filtered,"{'ccp_alpha': 0.0036126867556355996, 'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 10}",0.0036126867556355996,0.8368983858302066,0.36032747641959756,0.47657090941060903
+season_median,filtered,"{'ccp_alpha': 0.009812523596555899, 'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 10}",0.009812523596555899,0.8112027817942378,0.3583914012678046,0.45281138052643316
+season_median,filtered,"{'ccp_alpha': 0.008665767471014798, 'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 10}",0.008665767471014798,0.8210490681536158,0.3583482739527246,0.46270079420089116
+season_median,filtered,"{'ccp_alpha': 0.008472641786737945, 'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 10}",0.008472641786737945,0.8210490681536158,0.3583482739527246,0.46270079420089116
+season_median,filtered,"{'ccp_alpha': 0.0073628117438300986, 'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 10}",0.0073628117438300986,0.8290384578256644,0.35469681998701647,0.47434163783864797
+season_median,filtered,"{'ccp_alpha': 0.023692414041654453, 'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 10}",0.023692414041654453,0.6461674156536188,0.34814094302516513,0.29802647262845366
+season_median,filtered,"{'ccp_alpha': 0.011794891322262354, 'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 10}",0.011794891322262354,0.7914048277853756,0.3396992544010387,0.45170557338433687
+season_median,filtered,"{'ccp_alpha': 0.011693063024393822, 'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 10}",0.011693063024393822,0.7914048277853756,0.3396992544010387,0.45170557338433687
+season_median,filtered,"{'ccp_alpha': 0.01479941492481259, 'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 10}",0.01479941492481259,0.7668489573594403,0.3370370317333028,0.42981192562613746
+season_median,filtered,"{'ccp_alpha': 0.014982176697898086, 'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 10}",0.014982176697898086,0.7668489573594403,0.3370370317333028,0.42981192562613746
+season_median,filtered,"{'ccp_alpha': 0.01242379629445274, 'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 10}",0.01242379629445274,0.7843238237036394,0.3365742544010387,0.4477495693026007
+season_median,filtered,"{'ccp_alpha': 0.012683088915943413, 'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 10}",0.012683088915943413,0.7823065326373569,0.33424867300568983,0.4480578596316671
+season_median,filtered,"{'ccp_alpha': 0.01461127314187026, 'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 10}",0.01461127314187026,0.7686539142559919,0.33391203173330275,0.4347418825226892
+season_median,filtered,"{'ccp_alpha': 0.04348491496817747, 'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 10}",0.04348491496817747,0.5706947575614492,0.29586894260510943,0.27482581495633973
+season_median,filtered,"{'ccp_alpha': 0.09612062811243982, 'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 10}",0.09612062811243982,0.44453125,0.2875,0.15703125
+season_median,filtered,"{'ccp_alpha': 0.11728769789327487, 'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 10}",0.11728769789327487,0.40859375,0.24375,0.16484374999999998

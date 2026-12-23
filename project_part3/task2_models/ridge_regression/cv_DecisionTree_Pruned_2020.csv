@@ -1,0 +1,4 @@
+strategy,lag_filter,params,ccp_alpha,train_bacc,cv_bacc,gap
+ridge_regression,all_lags,"{'ccp_alpha': 0.0532580169099342, 'criterion': 'gini', 'max_depth': 2, 'min_samples_leaf': 10}",0.0532580169099342,0.6333491031429738,0.40040764501470194,0.23294145812827183
+ridge_regression,all_lags,"{'ccp_alpha': 0.0723516969638392, 'criterion': 'gini', 'max_depth': 2, 'min_samples_leaf': 10}",0.0723516969638392,0.48919524837177536,0.27690521537404056,0.2122900329977348
+ridge_regression,all_lags,"{'ccp_alpha': 0.15871733187412462, 'criterion': 'gini', 'max_depth': 2, 'min_samples_leaf': 10}",0.15871733187412462,0.4364246683438703,0.22702836808340016,0.20939630026047013

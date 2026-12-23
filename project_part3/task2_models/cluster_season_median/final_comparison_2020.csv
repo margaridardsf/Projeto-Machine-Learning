@@ -1,0 +1,6 @@
+model,strategy,lag_filter,train_bacc (<2020),test_bacc (2020),recall_Negligible,recall_Low,recall_Medium,recall_Bloom
+DecisionTree_Unpruned,cluster_season_median,filtered,0.713,0.39,0.667,0.0,0.087,0.806
+DecisionTree_Pruned,cluster_season_median,filtered,0.643,0.415,0.623,0.229,0.0,0.806
+MLP,cluster_season_median,all_lags,0.9,0.342,0.971,0.0,0.043,0.355
+ExtraTrees,cluster_season_median,all_lags,0.829,0.421,0.783,0.0,0.0,0.903
+RandomForest,cluster_season_median,filtered,0.658,0.418,0.638,0.057,0.043,0.935
