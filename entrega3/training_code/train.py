@@ -13,7 +13,9 @@ Workflow:
     2. Final fit: repeat the same procedure on all available years and save it.
 
 In both stages the medians and hyperparameters come from the training rows only.
-Hyperparameters are chosen by leave-one-year-out CV inside those rows.
+Hyperparameters are chosen by chronological (expanding-window) CV inside those
+rows: each year is predicted by a model fitted on earlier years only, with the
+medians recomputed from those earlier years.
 """
 
 from __future__ import annotations
@@ -34,6 +36,30 @@ BEST_MODEL_DIR = Path(__file__).resolve().parents[1] / "best_model"
 sys.path.insert(0, str(BEST_MODEL_DIR))
 
 from utils import build_features
+
+
+def fit_medians(frame: pd.DataFrame, lag_cols: list[str], log_cols: list[str]) -> dict:
+    """Imputation medians (after the log transform), computed on `frame` only."""
+    medians = {}
+    clusters = frame["spatial_cluster"].astype(int)
+    for col in lag_cols:
+        values = frame[col].astype(float)
+        if col in log_cols:
+            values = np.log1p(values)
+
+        global_median = float(values.median())
+        if np.isnan(global_median):
+            global_median = 0.0
+
+        season = values.groupby(frame["Season"]).median().dropna()
+        cluster_season = values.groupby([clusters, frame["Season"]]).median().dropna()
+
+        medians[col] = {
+            "global": global_median,
+            "season": {s: float(v) for s, v in season.items()},
+            "cluster_season": {(int(c), s): float(v) for (c, s), v in cluster_season.items()},
+        }
+    return medians
 
 
 def main() -> None:
@@ -61,10 +87,13 @@ def main() -> None:
     min_train_rows = 20
     seed = 0
     validation_year = 2020
+    # "expanding": train on earlier years only (chronological).
+    # "loyo": leave-one-year-out, as used in the model-selection experiments.
+    cv_scheme = "expanding"
 
     # Alphabetical order, as used in the model-selection experiments
     lag_cols = sorted(f"{var}_lag{k}" for var, lags in selected_lags.items() for k in lags)
-    log_cols = {f"{var}_lag{k}" for var in log_variables for k in selected_lags[var]}
+    log_cols = sorted(f"{var}_lag{k}" for var in log_variables for k in selected_lags[var])
 
     # ---- Load and sort the raw data ------------------------------------
     df = pd.read_excel(args.data)
@@ -83,42 +112,33 @@ def main() -> None:
         years = train_df["Year"].to_numpy()
 
         # Imputation medians, computed on the training rows of this stage only
-        medians = {}
-        train_clusters = train_df["spatial_cluster"].astype(int)
-        for col in lag_cols:
-            values = train_df[col].astype(float)
-            if col in log_cols:
-                values = np.log1p(values)
-
-            global_median = float(values.median())
-            if np.isnan(global_median):
-                global_median = 0.0
-
-            season = values.groupby(train_df["Season"]).median().dropna()
-            cluster_season = values.groupby([train_clusters, train_df["Season"]]).median().dropna()
-
-            medians[col] = {
-                "global": global_median,
-                "season": {s: float(v) for s, v in season.items()},
-                "cluster_season": {(int(c), s): float(v) for (c, s), v in cluster_season.items()},
-            }
-
         state = {
             "lag_cols": lag_cols,
             "log_cols": log_cols,
             "clusters": clusters,
-            "medians": medians,
+            "medians": fit_medians(train_df, lag_cols, log_cols),
         }
         X_train = build_features(train_df, state)
 
-        # Leave-one-year-out CV; predictions are pooled before computing BAcc
+        # CV folds, each with medians fitted on its own training rows only
+        folds = []
+        for year in np.unique(years):
+            fit_mask = years < year if cv_scheme == "expanding" else years != year
+            held_out = years == year
+            if held_out.sum() < min_fold_rows or fit_mask.sum() < min_train_rows:
+                continue
+            fit_df = train_df.loc[fit_mask]
+            fold_state = {**state, "medians": fit_medians(fit_df, lag_cols, log_cols)}
+            folds.append((
+                build_features(fit_df, fold_state), y_train[fit_mask],
+                build_features(train_df.loc[held_out], fold_state), y_train[held_out],
+            ))
+
+        # Predictions of all folds are pooled before computing BAcc
         best_score, best_depth, best_leaf = -np.inf, None, None
         for max_depth, min_samples_leaf in itertools.product(max_depth_grid, min_samples_leaf_grid):
             y_true, y_pred = [], []
-            for year in np.unique(years):
-                fit_mask, held_out = years != year, years == year
-                if held_out.sum() < min_fold_rows or fit_mask.sum() < min_train_rows:
-                    continue
+            for X_fit, y_fit, X_out, y_out in folds:
                 model = ExtraTreesClassifier(
                     n_estimators=n_estimators,
                     max_depth=max_depth,
@@ -127,9 +147,9 @@ def main() -> None:
                     random_state=seed,
                     n_jobs=-1,
                 )
-                model.fit(X_train[fit_mask], y_train[fit_mask])
-                y_true.extend(y_train[held_out])
-                y_pred.extend(model.predict(X_train[held_out]))
+                model.fit(X_fit, y_fit)
+                y_true.extend(y_out)
+                y_pred.extend(model.predict(X_out))
 
             score = balanced_accuracy_score(y_true, y_pred)
             if score > best_score:
