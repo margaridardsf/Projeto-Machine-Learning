@@ -1,0 +1,6 @@
+model,strategy,lag_filter,train_bacc (<2019),test_bacc (2019),recall_Negligible,recall_Low,recall_Medium,recall_Bloom
+DecisionTree_Unpruned,season_median,all_lags,0.581,0.262,0.691,0.0,0.048,0.31
+DecisionTree_Pruned,season_median,all_lags,0.555,0.325,0.609,0.333,0.048,0.31
+MLP,season_median,all_lags,0.956,0.293,0.718,0.0,0.143,0.31
+ExtraTrees,season_median,all_lags,0.745,0.405,0.673,0.333,0.095,0.517
+RandomForest,season_median,filtered,0.945,0.42,0.627,0.333,0.238,0.483

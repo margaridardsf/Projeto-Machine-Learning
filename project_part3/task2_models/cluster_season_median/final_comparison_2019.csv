@@ -1,2 +1,0 @@
-model,strategy,lag_filter,train_bacc (<2019),test_bacc (2019),recall_Negligible,recall_Low,recall_Medium,recall_Bloom
-ExtraTrees,group_A:cluster_season_median | group_B:cluster_season_median,group_A:all_lags | group_B:all_lags,0.89,0.356,0.709,0.0,0.095,0.621
