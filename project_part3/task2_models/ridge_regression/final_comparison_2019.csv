@@ -1,2 +1,6 @@
 model,strategy,lag_filter,train_bacc (<2019),test_bacc (2019),recall_Negligible,recall_Low,recall_Medium,recall_Bloom
-ExtraTrees,group_A:ridge_regression | group_B:ridge_regression,group_A:filtered | group_B:filtered,0.894,0.393,0.645,0.0,0.238,0.69
+DecisionTree_Unpruned,ridge_regression,filtered,0.497,0.357,0.636,0.0,0.0,0.793
+DecisionTree_Pruned,ridge_regression,filtered,0.462,0.366,0.636,0.0,0.0,0.828
+MLP,ridge_regression,all_lags,0.592,0.297,0.809,0.0,0.0,0.379
+ExtraTrees,ridge_regression,all_lags,0.99,0.376,0.882,0.0,0.0,0.621
+RandomForest,ridge_regression,filtered,0.969,0.396,0.8,0.0,0.095,0.69

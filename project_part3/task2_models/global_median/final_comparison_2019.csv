@@ -1,2 +1,6 @@
 model,strategy,lag_filter,train_bacc (<2019),test_bacc (2019),recall_Negligible,recall_Low,recall_Medium,recall_Bloom
-ExtraTrees,group_A:global_median | group_B:global_median,group_A:filtered | group_B:filtered,0.912,0.379,0.582,0.0,0.143,0.793
+DecisionTree_Unpruned,global_median,filtered,0.717,0.297,0.482,0.333,0.095,0.276
+DecisionTree_Pruned,global_median,filtered,0.511,0.319,0.527,0.333,0.0,0.414
+MLP,global_median,all_lags,0.702,0.461,0.709,0.667,0.19,0.276
+ExtraTrees,global_median,filtered,0.766,0.33,0.618,0.0,0.048,0.655
+RandomForest,global_median,filtered,0.927,0.292,0.645,0.0,0.143,0.379

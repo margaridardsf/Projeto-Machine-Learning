@@ -1,2 +1,6 @@
 model,strategy,lag_filter,train_bacc (<2019),test_bacc (2019),recall_Negligible,recall_Low,recall_Medium,recall_Bloom
-ExtraTrees,group_A:lasso_regression | group_B:lasso_regression,group_A:filtered | group_B:filtered,0.938,0.354,0.7,0.0,0.095,0.621
+DecisionTree_Unpruned,lasso_regression,filtered,0.781,0.288,0.473,0.0,0.333,0.345
+DecisionTree_Pruned,lasso_regression,filtered,0.779,0.288,0.473,0.0,0.333,0.345
+MLP,lasso_regression,all_lags,0.446,0.328,0.673,0.0,0.19,0.448
+ExtraTrees,lasso_regression,filtered,0.774,0.368,0.645,0.0,0.0,0.828
+RandomForest,lasso_regression,all_lags,0.945,0.387,0.755,0.0,0.0,0.793
