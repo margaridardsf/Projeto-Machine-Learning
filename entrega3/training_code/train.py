@@ -14,9 +14,6 @@ Workflow:
 
 In both stages the medians and hyperparameters come from the training rows only.
 Hyperparameters are chosen by leave-one-year-out CV inside those rows.
-
-Usage (from the submission root):
-    python training_code/train.py --data classification_task2_train.xlsx
 """
 
 from __future__ import annotations
@@ -30,13 +27,13 @@ import sys
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import ExtraTreesClassifier
-from sklearn.metrics import balanced_accuracy_score, confusion_matrix
+from sklearn.metrics import balanced_accuracy_score
 
 # The feature construction is shared with prediction, so both are identical
 BEST_MODEL_DIR = Path(__file__).resolve().parents[1] / "best_model"
 sys.path.insert(0, str(BEST_MODEL_DIR))
 
-from utils import build_features  # noqa: E402
+from utils import build_features
 
 
 def main() -> None:
@@ -149,16 +146,13 @@ def main() -> None:
         )
         classifier.fit(X_train, y_train)
 
-        print(f"\n[{stage}] rows={len(y_train)}, features={X_train.shape[1]}")
-        print(f"max_depth={best_depth}, min_samples_leaf={best_leaf}, CV BAcc={best_score:.3f}")
+        print(f"[{stage}] max_depth={best_depth}, min_samples_leaf={best_leaf}, CV BAcc={best_score:.3f}")
 
         if val_rows is not None:
             val_df = df.loc[val_rows]
             y_val = val_df["PN"].to_numpy(dtype=int)
             val_pred = classifier.predict(build_features(val_df, state))
             print(f"Validation {validation_year} BAcc={balanced_accuracy_score(y_val, val_pred):.3f}")
-            print("Confusion matrix (rows = true class, columns = predicted, 0..3):")
-            print(confusion_matrix(y_val, val_pred, labels=[0, 1, 2, 3]))
 
     # ---- Save the final model (last stage) -----------------------------
     classifier.n_jobs = 1                   # prediction is one row at a time

@@ -21,13 +21,13 @@ def load_model(model_path: str | Path) -> Any:
 def predict(model: Any, day_and_lag_features_df: pd.DataFrame) -> np.ndarray:
     """Return the predicted PN class as an integer NumPy array with shape (1,).
 
-    day_and_lag_features_df holds the prediction day's features and lags. If it
-    has more than one row, the row with the latest Date is the one predicted.
+    day_and_lag_features_df holds the prediction day's features and lags.
     """
     # Explicit date sorting on a new object, so the input is preserved
-    dates = pd.to_datetime(day_and_lag_features_df["Date"])
-    order = np.argsort(dates.to_numpy(), kind="stable")
-    current_day = day_and_lag_features_df.iloc[order[-1:]]
+    ordered = day_and_lag_features_df.assign(
+        Date=pd.to_datetime(day_and_lag_features_df["Date"])
+    ).sort_values(["Date", "spatial_cluster"], kind="stable")
+    current_day = ordered.iloc[[-1]]
 
     X = build_features(current_day, model)
     label = model["classifier"].predict(X)[0]

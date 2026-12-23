@@ -15,8 +15,7 @@ def build_features(df: pd.DataFrame, state: dict[str, Any]) -> np.ndarray:
     The input DataFrame is not modified.
 
     Missing values in a lag column are filled with the training median of the
-    same (spatial_cluster, Season), falling back to the Season median and then
-    to the global median. The medians are computed after the log transform.
+    same (spatial_cluster, Season). The medians are computed after the log transform.
     """
     clusters = df["spatial_cluster"].astype(int).to_numpy()
     seasons = df["Season"].to_numpy()
