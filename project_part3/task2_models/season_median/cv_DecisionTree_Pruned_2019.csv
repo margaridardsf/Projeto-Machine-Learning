@@ -1,0 +1,12 @@
+strategy,lag_filter,params,ccp_alpha,train_bacc,cv_bacc,gap
+season_median,all_lags,"{'ccp_alpha': 0.01780601482449362, 'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 5}",0.01780601482449362,0.5881658019179513,0.408080119340823,0.18008568257712831
+season_median,all_lags,"{'ccp_alpha': 0.016531720520727843, 'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 5}",0.016531720520727843,0.5974179057463262,0.40229755631561287,0.19512034943071338
+season_median,all_lags,"{'ccp_alpha': 0.019047428443211667, 'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 5}",0.019047428443211667,0.5847175260558822,0.401830119340823,0.1828874067150592
+season_median,all_lags,"{'ccp_alpha': 0.01981085131747229, 'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 5}",0.01981085131747229,0.5812692501938133,0.401830119340823,0.17943913085299024
+season_median,all_lags,"{'ccp_alpha': 0.010534850597328657, 'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 5}",0.010534850597328657,0.6104460906761544,0.40092392994198656,0.20952216073416785
+season_median,all_lags,"{'ccp_alpha': 0.0005580140197252114, 'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 5}",0.0005580140197252114,0.6154368942194904,0.3940218273287893,0.22141506689070112
+season_median,all_lags,"{'ccp_alpha': 0.005323826500297011, 'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 5}",0.005323826500297011,0.6154368942194904,0.3940218273287893,0.22141506689070112
+season_median,all_lags,"{'ccp_alpha': 0.00879707451639661, 'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 5}",0.00879707451639661,0.6154368942194904,0.3940218273287893,0.22141506689070112
+season_median,all_lags,"{'ccp_alpha': 0.03547490366279327, 'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 5}",0.03547490366279327,0.43613887659027994,0.3831397675915546,0.05299910899872534
+season_median,all_lags,"{'ccp_alpha': 0.026465896634805197, 'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 5}",0.026465896634805197,0.48825497717534294,0.3817649308993315,0.10649004627601144
+season_median,all_lags,"{'ccp_alpha': 0.05127644632621742, 'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 5}",0.05127644632621742,0.36369021782814887,0.3326155462184874,0.031074671609661486

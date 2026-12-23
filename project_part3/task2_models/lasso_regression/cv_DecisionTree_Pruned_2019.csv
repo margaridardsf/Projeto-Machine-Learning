@@ -1,0 +1,24 @@
+strategy,lag_filter,params,ccp_alpha,train_bacc,cv_bacc,gap
+lasso_regression,filtered,"{'ccp_alpha': 0.003612513939227133, 'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 10}",0.003612513939227133,0.7952641830446205,0.3937018889834415,0.40156229406117905
+lasso_regression,filtered,"{'ccp_alpha': 0.0036450497078458106, 'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 10}",0.0036450497078458106,0.7952641830446205,0.3937018889834415,0.40156229406117905
+lasso_regression,filtered,"{'ccp_alpha': 0.0122886448075403, 'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 10}",0.0122886448075403,0.7720034319193025,0.39052840634793357,0.381475025571369
+lasso_regression,filtered,"{'ccp_alpha': 0.01119532788624475, 'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 10}",0.01119532788624475,0.7773978416060021,0.38975917557870277,0.38763866602729935
+lasso_regression,filtered,"{'ccp_alpha': 0.011416376142573636, 'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 10}",0.011416376142573636,0.7773978416060021,0.38975917557870277,0.38763866602729935
+lasso_regression,filtered,"{'ccp_alpha': 0.01070606690052836, 'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 10}",0.01070606690052836,0.7850611994287855,0.3897535535635871,0.3953076458651984
+lasso_regression,filtered,"{'ccp_alpha': 0.010483989574847759, 'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 10}",0.010483989574847759,0.7850611994287855,0.3897535535635871,0.3953076458651984
+lasso_regression,filtered,"{'ccp_alpha': 0.009757882234304408, 'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 10}",0.009757882234304408,0.7923544060665364,0.38911252792256146,0.40324187814397494
+lasso_regression,filtered,"{'ccp_alpha': 0.005587639689055301, 'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 10}",0.005587639689055301,0.7942033521422113,0.3887177117682516,0.4054856403739597
+lasso_regression,filtered,"{'ccp_alpha': 0.006850176846402397, 'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 10}",0.006850176846402397,0.7942033521422113,0.3887177117682516,0.4054856403739597
+lasso_regression,filtered,"{'ccp_alpha': 0.016078373461452508, 'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 10}",0.016078373461452508,0.7170361766937202,0.38637945294963166,0.33065672374408855
+lasso_regression,filtered,"{'ccp_alpha': 0.009374215065544589, 'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 10}",0.009374215065544589,0.7929671831199915,0.3857791945892281,0.4071879885307634
+lasso_regression,filtered,"{'ccp_alpha': 0.014043641409921037, 'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 10}",0.014043641409921037,0.7481351050080102,0.3855689775910364,0.36256612741697375
+lasso_regression,filtered,"{'ccp_alpha': 0.014382298121066589, 'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 10}",0.014382298121066589,0.7481351050080102,0.3855689775910364,0.36256612741697375
+lasso_regression,filtered,"{'ccp_alpha': 0.014231900218232146, 'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 10}",0.014231900218232146,0.7481351050080102,0.3855689775910364,0.36256612741697375
+lasso_regression,filtered,"{'ccp_alpha': 0.014688199374042081, 'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 10}",0.014688199374042081,0.7481351050080102,0.3855689775910364,0.36256612741697375
+lasso_regression,filtered,"{'ccp_alpha': 0.017674966116157473, 'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 10}",0.017674966116157473,0.6997383847536692,0.3763034688071918,0.32343491594647744
+lasso_regression,filtered,"{'ccp_alpha': 0.01837499323828215, 'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 10}",0.01837499323828215,0.6959990919796741,0.3713355200892431,0.32466357189043105
+lasso_regression,filtered,"{'ccp_alpha': 0.018390146744023825, 'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 10}",0.018390146744023825,0.6959990919796741,0.3713355200892431,0.32466357189043105
+lasso_regression,filtered,"{'ccp_alpha': 0.018731559865164144, 'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 10}",0.018731559865164144,0.6959990919796741,0.3713355200892431,0.32466357189043105
+lasso_regression,filtered,"{'ccp_alpha': 0.03172907982227435, 'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 10}",0.03172907982227435,0.47996806665697866,0.36482063078395915,0.11514743587301951
+lasso_regression,filtered,"{'ccp_alpha': 0.020200562812197682, 'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 10}",0.020200562812197682,0.6645956671712548,0.3616083327196506,0.30298733445160425
+lasso_regression,filtered,"{'ccp_alpha': 0.06253951385380874, 'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 10}",0.06253951385380874,0.38460252391286864,0.353046218487395,0.03155630542547366
