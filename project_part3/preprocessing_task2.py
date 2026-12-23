@@ -315,6 +315,7 @@ def prepare_data(
     alphas=DEFAULT_ALPHAS,
     verbose=False,
     exclude_years=(),
+    include_future_years=False,
 ):
     """Build the train+val / test matrices for Task 2.
 
@@ -390,7 +391,14 @@ def prepare_data(
         alpha search and the scaler never see those rows. The test year is never
         affected. Note that the lag columns of the remaining rows are left as they
         are (a row from early 2016 still carries its own lag values from 2015).
-
+    include_future_years : bool, default False
+        If True, train+val uses every year except test_year (so testing on
+        2019 can train on 2020 too; testing on 2018 can train on 2019 and
+        2020). If False (default), train+val only uses years strictly
+        before test_year, as before. exclude_years still applies on top of
+        whichever of these two pools is selected. For test_year="2020"
+        this has no effect, since there's no later year in the data.
+        
     Returns
     -------
     X_train_val, y_train_val, X_test, y_test
@@ -434,7 +442,12 @@ def prepare_data(
     df["DayOfYear"] = df["Date"].dt.dayofyear
 
     is_test = df["Year"] == test_year_int
-    is_dev = (df["Year"] < test_year_int) & ~df["Year"].isin(exclude_years)
+
+    if include_future_years:
+        is_dev = (df["Year"] != test_year_int) & ~df["Year"].isin(exclude_years)
+    else:
+        is_dev = (df["Year"] < test_year_int) & ~df["Year"].isin(exclude_years)
+    
     raw_dev = df.loc[is_dev].reset_index(drop=True)      # full columns, used for predictors/grouping
     raw_test = df.loc[is_test].reset_index(drop=True)
     if raw_dev.empty or raw_test.empty:
@@ -528,7 +541,7 @@ if __name__ == "__main__":
         sin_doy=True,
         scale="standard",
         cluster_groups=RECOMMENDED_CLUSTER_GROUPS,
-        alphas=(0.01, 0.1, 1.0, 10.0, 100.0),
+        alphas=(0.01, 0.1, 1.0, 10.0, 100.0, 300, 1000),
         verbose=True,   # prints the alpha chosen (by leave-one-year-out CV) for each column
     )
     print("X_train_val:", X_train_val.shape, "| y_train_val:", y_train_val.shape)
