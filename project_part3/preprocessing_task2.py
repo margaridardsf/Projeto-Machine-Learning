@@ -20,10 +20,6 @@ TIME_VARS = [
 SEASONS = ["Winter", "Spring", "Summer", "Fall"]
 CLUSTERS = [0, 1, 2, 3, 4, 5]
 
-# Recommended grouping (see the accompanying explanation): clusters 1 (n=11) and 3 (n=2)
-# are too small to stand on their own, and sit closest -- geographically and in their
-# (admittedly noisy) class-distribution profile -- to cluster 0. Clusters 2, 4 and 5 all
-# have enough samples and different enough bloom rates (35%, 22%, 8%) to stay distinct.
 RECOMMENDED_CLUSTER_GROUPS = [[0, 1, 3], [2], [4], [5]]
 
 VALID_TEST_YEARS = {"2018", "2019", "2020"}
@@ -39,10 +35,7 @@ def lag_columns(**per_variable_lags):
 
     Example: lag_columns(CHL=[0, 1], CHL_uncertainty=[0, 1], DIATO=[0, 1, 2, 3])
     returns ["CHL_lag0", "CHL_lag1", "CHL_uncertainty_lag0", "CHL_uncertainty_lag1",
-    "DIATO_lag0", "DIATO_lag1", "DIATO_lag2", "DIATO_lag3"]. A variable not passed
-    here simply has none of its lags kept (same as adding it to delete_features).
-    This is just a convenience builder; prepare_data's own validation of `lags`
-    still catches an unknown variable name or an out-of-range lag index.
+    "DIATO_lag0", "DIATO_lag1", "DIATO_lag2", "DIATO_lag3"]
     """
     return [f"{var}_lag{i}" for var, idxs in per_variable_lags.items() for i in idxs]
 
@@ -516,43 +509,3 @@ def prepare_data(
         test[cont_cols] = scaler.transform(test[cont_cols])
 
     return dev, y_train_val, test, y_test
-
-
-if __name__ == "__main__":
-    # Small smoke test; remove or ignore for the final submission.
-    # Different variables get a different number/choice of lags, as an example:
-    # fewer, widely-spaced lags for the mostly-complete SST/UI, a few close-in lags
-    # for CHL/its uncertainty, and a denser recent window for the sparser DIATO.
-    demo_lags = lag_columns(
-        SST=[0, 1, 3, 7, 15, 30, 45], UI=[0, 1, 3, 7, 15, 30, 45],
-        CHL=[0, 1, 3], CHL_uncertainty=[0, 1, 3],
-        DIATO=[0, 1, 2, 3, 7, 15], DIATO_uncertainty=[0, 1, 2, 3, 7, 15],
-        DINO=[0, 7, 15], HAPTO=[0, 7, 15], GREEN=[0, 7, 15],
-        PROKAR=[0, 7, 15], PROKAR_uncertainty=[0, 7, 15], PROCHLO=[0, 7, 15],
-    )
-    X_train_val, y_train_val, X_test, y_test = prepare_data(
-        test_year="2020",
-        missing_strategy="ridge_regression",
-        lags=demo_lags,
-        delete_features=["NANO", "PICO", "MICRO", "NANO_uncertainty", "PICO_uncertainty",
-                         "MICRO_uncertainty", "GREEN_uncertainty", "PROCHLO_uncertainty"],
-        log=["CHL", "DIATO", "DINO", "HAPTO", "GREEN", "PROKAR", "PROCHLO"],
-        one_hot_cluster=True,
-        sin_doy=True,
-        scale="standard",
-        cluster_groups=RECOMMENDED_CLUSTER_GROUPS,
-        alphas=(0.01, 0.1, 1.0, 10.0, 100.0, 300, 1000),
-        verbose=True,   # prints the alpha chosen (by leave-one-year-out CV) for each column
-    )
-    print("X_train_val:", X_train_val.shape, "| y_train_val:", y_train_val.shape)
-    print("X_test     :", X_test.shape, "| y_test     :", y_test.shape)
-    print("Any NaNs left?", X_train_val.isna().any().any(), X_test.isna().any().any())
-    print(X_train_val.columns.tolist()[:12], "...")
-
-    # missing_strategy="none": leaves NaN in place, must pair with scale="none"
-    X_train_val2, y_train_val2, X_test2, y_test2 = prepare_data(
-        test_year="2020", missing_strategy="none", scale="none",
-        lags=lag_columns(SST=[0, 1, 7], UI=[0, 1, 7], CHL=[0, 1, 7]),
-        cluster_groups=RECOMMENDED_CLUSTER_GROUPS,
-    )
-    print("\nmissing_strategy='none' -> NaNs left in X_train_val?", X_train_val2.isna().any().any())
