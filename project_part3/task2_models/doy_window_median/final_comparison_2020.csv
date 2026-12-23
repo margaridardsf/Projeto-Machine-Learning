@@ -1,0 +1,6 @@
+model,strategy,lag_filter,train_bacc (<2020),test_bacc (2020),recall_Negligible,recall_Low,recall_Medium,recall_Bloom
+DecisionTree_Unpruned,doy_window_median,filtered,0.909,0.293,0.725,0.029,0.13,0.29
+DecisionTree_Pruned,doy_window_median,filtered,0.909,0.293,0.725,0.029,0.13,0.29
+MLP,doy_window_median,filtered,0.378,0.303,0.986,0.0,0.0,0.226
+ExtraTrees,doy_window_median,filtered,0.979,0.393,0.884,0.0,0.043,0.645
+RandomForest,doy_window_median,filtered,0.951,0.386,0.725,0.0,0.174,0.645

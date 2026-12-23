@@ -1,0 +1,6 @@
+model,strategy,lag_filter,train_bacc (<2020),test_bacc (2020),recall_Negligible,recall_Low,recall_Medium,recall_Bloom
+DecisionTree_Unpruned,lasso_regression,filtered,0.637,0.434,0.623,0.143,0.13,0.839
+DecisionTree_Pruned,lasso_regression,filtered,0.514,0.286,0.0,0.143,0.13,0.871
+MLP,lasso_regression,all_lags,0.871,0.337,0.928,0.0,0.0,0.419
+ExtraTrees,lasso_regression,filtered,0.978,0.395,0.87,0.0,0.0,0.71
+RandomForest,lasso_regression,filtered,0.964,0.42,0.812,0.029,0.0,0.839

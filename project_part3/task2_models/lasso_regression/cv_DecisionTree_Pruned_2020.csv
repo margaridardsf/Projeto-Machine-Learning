@@ -1,0 +1,4 @@
+strategy,lag_filter,params,ccp_alpha,train_bacc,cv_bacc,gap
+lasso_regression,filtered,"{'ccp_alpha': 0.05597439552809402, 'criterion': 'gini', 'max_depth': 2, 'min_samples_leaf': 1}",0.05597439552809402,0.5804897762343988,0.3734133587276129,0.2070764175067859
+lasso_regression,filtered,"{'ccp_alpha': 0.08075746851195129, 'criterion': 'gini', 'max_depth': 2, 'min_samples_leaf': 1}",0.08075746851195129,0.48188144683077533,0.2769088669950739,0.20497257983570144
+lasso_regression,filtered,"{'ccp_alpha': 0.13513595266422385, 'criterion': 'gini', 'max_depth': 2, 'min_samples_leaf': 1}",0.13513595266422385,0.4725064468307753,0.2706588669950739,0.2018475798357014

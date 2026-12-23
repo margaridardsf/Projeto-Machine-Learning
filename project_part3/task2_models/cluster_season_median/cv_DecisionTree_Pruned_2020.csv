@@ -1,0 +1,11 @@
+strategy,lag_filter,params,ccp_alpha,train_bacc,cv_bacc,gap
+cluster_season_median,filtered,"{'ccp_alpha': 0.017721422257106538, 'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 1}",0.017721422257106538,0.7013574321987985,0.3815548506892733,0.31980258150952523
+cluster_season_median,filtered,"{'ccp_alpha': 0.007411097312792627, 'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 1}",0.007411097312792627,0.7332881509987862,0.38121737407874134,0.35207077692004485
+cluster_season_median,filtered,"{'ccp_alpha': 0.001150306748466258, 'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 1}",0.001150306748466258,0.738757126553063,0.3796081786764425,0.35914894787662055
+cluster_season_median,filtered,"{'ccp_alpha': 0.014686867851314345, 'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 1}",0.014686867851314345,0.7174927396606329,0.3793628040630847,0.33812993559754817
+cluster_season_median,filtered,"{'ccp_alpha': 0.017129308528040343, 'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 1}",0.017129308528040343,0.71030139771604,0.3793227078321304,0.33097868988390955
+cluster_season_median,filtered,"{'ccp_alpha': 0.004957038995373418, 'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 1}",0.004957038995373418,0.738034999651962,0.37903346603276433,0.3590015336191976
+cluster_season_median,filtered,"{'ccp_alpha': 0.022766921991575935, 'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 1}",0.022766921991575935,0.6674310902420371,0.36473381353343265,0.3026972767086044
+cluster_season_median,filtered,"{'ccp_alpha': 0.06186025843043519, 'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 1}",0.06186025843043519,0.5503484245065338,0.2755683879405812,0.27478003656595257
+cluster_season_median,filtered,"{'ccp_alpha': 0.09612062811244082, 'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 1}",0.09612062811244082,0.4773707672910663,0.24811046511627904,0.22926030217478727
+cluster_season_median,filtered,"{'ccp_alpha': 0.11728769789327387, 'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 1}",0.11728769789327387,0.4773707672910663,0.24811046511627904,0.22926030217478727
